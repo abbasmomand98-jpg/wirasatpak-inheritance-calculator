@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WirasatPak — Inheritance Share Calculator (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">W</span> WirasatPak</div>
+  <p class="tagline">Rs 17,50,000 is yours. Know it before you sign it away. — Inheritance share calculator for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every person, property value, certificate number and date shown here is invented for this UX concept demo. These are NOT real cases. The Faraid rules, the NADRA fee bands (Rs 20,000 / Rs 10,000), the 14-day objection window, the ~15-working-day issue time, the 186 Succession Facilitation Units and the Rs 500 fard-e-malkiat are verified real facts. This calculator is a simplified guide to the common family shapes — it is NOT legal advice. Always confirm your share with a lawyer or scholar before you sign anything.</p>
+</header>
+
+<nav class="tabs" aria-label="WirasatPak sections">
+  <button id="tab-calculator" class="tab-btn active" data-tab="calculator">Share Calculator</button>
+  <button id="tab-tracker" class="tab-btn" data-tab="tracker">Certificate Tracker</button>
+  <button id="tab-mutation" class="tab-btn" data-tab="mutation">Mutation Checklist</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Pressure Spotter</button>
+</nav>
+
+<main>
+  <!-- Share calculator -->
+  <section class="card" id="section-calculator">
+    <p class="eyebrow">SHARE CALCULATOR — HANAFI FARAID · 2 DEC 2026</p>
+    <h2>Rs 17,50,000 is yours. Know it before you sign it away.</h2>
+    <p class="hint">When a father dies in Pakistan, his house and savings must be divided among his heirs in fixed Islamic (Faraid) shares — but most families have no idea what each person's share actually is. Brothers ask sisters to "gift" their share away "for family peace"; patwaris charge thousands for a mutation that costs almost nothing; nobody knows the NADRA certificate steps, so the family home sits frozen for months or years while relatives fight. Enter the estate and the heirs to see every share in rupees.</p>
+    <div class="verify-row">
+      <label>Net estate value (Rs) — after funeral costs and debts
+        <input id="calc-estate" type="number" value="12000000" min="1" step="1000">
+      </label>
+      <label>Widows
+        <input id="calc-widows" type="number" value="1" min="0" max="4">
+      </label>
+      <label>Sons
+        <input id="calc-sons" type="number" value="2" min="0" max="10">
+      </label>
+      <label>Daughters
+        <input id="calc-daughters" type="number" value="2" min="0" max="10">
+      </label>
+      <label>Mothers
+        <input id="calc-mothers" type="number" value="0" min="0" max="2">
+      </label>
+      <label>Fathers
+        <input id="calc-fathers" type="number" value="0" min="0" max="2">
+      </label>
+      <button id="calc-btn">Work out the shares</button>
+    </div>
+    <div id="calc-result"></div>
+    <div id="calc-table"></div>
+    <p id="calc-note"></p>
+    <h3>Try the second example — Rs 60,00,000</h3>
+    <div id="calc-example"></div>
+    <h3>The Faraid rules this calculator uses</h3>
+    <div id="rules-list"></div>
+    <p class="hint">Simplified calculator, not legal advice. It covers the common family shapes — widow, sons, daughters, mother, father. Funeral costs and debts come out first, and a will can only cover up to one-third. For any shape this calculator cannot handle, ask a lawyer or scholar.</p>
+  </section>
+
+  <!-- Certificate tracker -->
+  <section class="card" id="section-tracker" style="display:none">
+    <p class="eyebrow">CERTIFICATE TRACKER — NADRA SUCCESSION · 2 DEC 2026</p>
+    <h2>WRS-2026-4812. 3 of 5 biometrics done.</h2>
+    <p class="hint">Look up a certificate by number and see every stage — applied, documents verified, notice published, objection window, biometrics, issue. Ayesha Khan's family applied for a Letter of Administration for the Gulberg house on 18 Nov 2026 at NADRA Gulberg SFU. The fee is Rs 20,000 when the assets are Rs 100,000 or more, Rs 10,000 below.</p>
+    <div class="verify-row">
+      <label>Certificate number
+        <input id="cert-search" type="text" value="WRS-2026-4812" placeholder="Try: WRS-2026-4812">
+      </label>
+      <button id="cert-btn">Track my certificate</button>
+    </div>
+    <p class="hint">Try the sample certificate:</p>
+    <div class="verify-row">
+      <button id="sample-cert" class="secondary">WRS-2026-4812 · Letter of Administration</button>
+    </div>
+    <div id="cert-result"></div>
+    <div id="cert-progress"></div>
+    <h3>Certificate timeline — 6 stages</h3>
+    <div id="cert-timeline"></div>
+    <p id="cert-summary"></p>
+    <h3>Succession Certificate vs Letter of Administration</h3>
+    <div id="cert-types"></div>
+  </section>
+
+  <!-- Mutation checklist -->
+  <section class="card" id="section-mutation" style="display:none">
+    <p class="eyebrow">MUTATION CHECKLIST — 7 STEPS · FROM DEATH CERTIFICATE TO THE RECORD</p>
+    <h2>7 steps. Your name on the record.</h2>
+    <p class="hint">The family home sits frozen until the record moves. The mutation walks the family from the death certificate to the updated record in all 5 heirs' names — and the NADRA Letter of Administration comes first, before any mutation can happen.</p>
+    <div id="mutation-list"></div>
+    <p id="mutation-progress"></p>
+    <div class="alert warn"><strong>A FARD-E-MALKIAT OFFICIALLY COSTS Rs 500</strong><p>If the patwari asks for Rs 50,000 to move the file, that is a red flag — not a fee. Mutation fees are nominal.</p></div>
+    <div class="alert ok"><strong>LETTER OF ADMINISTRATION FIRST</strong><p>No mutation without it. NADRA runs 186 Succession Facilitation Units across Pakistan.</p></div>
+  </section>
+
+  <!-- Pressure spotter -->
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">PRESSURE SPOTTER — 5 FLAGS · KNOW-YOUR-RIGHTS QUIZ</p>
+    <h2>Spot the pressure. Before you sign.</h2>
+    <p class="hint">Ayesha Khan, 34, Lahore — her father died 3 months ago, and her brothers ask her to sign a "gift" of her share "for family peace". She has no idea her share is Rs 17,50,000. Test yourself on the five pressure lines every heir should know, then check the full list of flags.</p>
+    <h3>Know your rights — true or false?</h3>
+    <p class="hint">Five statements. Call each one true or false, then check your score. 5 of 5 right means you know your share before anyone asks you to sign it away.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 5 pressure flags</h3>
+    <div id="flags-list"></div>
+    <div class="alert ok"><strong>A MARRIED DAUGHTER KEEPS HER SHARE</strong><p>A daughter's share is fixed by law — no one can cancel it. Not family, not a patwari, not a gift deed.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>WirasatPak is an unofficial UX concept by Muhammad Abbas Khan — not a lawyer, not NADRA, and not affiliated with NADRA or any government office named here. All people, property values, certificate numbers and dates are sample data. The Faraid rules, the NADRA fee bands, the 14-day objection window, the ~15-working-day issue time, the 186 Succession Facilitation Units and the Rs 500 fard-e-malkiat are verified real facts — always confirm your share and the certificate steps with a lawyer or scholar before you sign anything.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
